@@ -1,7 +1,4 @@
-from layers.AbstractLayer import AbstractLayer
-
-
-class ReLU(AbstractLayer):
+class ReLU:
     def __init__(self):
         self.mask = None
 
