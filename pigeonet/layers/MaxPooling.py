@@ -20,10 +20,10 @@ class MaxPooling:
         # 展开，计算，还原
         self.x = x
         N, C, H, W = x.shape
-        OH = int(1 + (H - self.pool_h) / self.stride)
-        OW = int(1 + (W - self.pool_w) / self.stride)
+        OH = 1 + int((H - self.pool_h) / self.stride)
+        OW = 1 + int((W - self.pool_w) / self.stride)
 
-        col_x = im2col(x, self.pool_h, self.pool_w, stride=1, pad=0)
+        col_x = im2col(x, self.pool_h, self.pool_w, self.stride, self.pad)
         col_x = col_x.reshape(-1, self.pool_h * self.pool_w)  # 通道展开
 
         self.arg_max = np.argmax(col_x, axis=1)
@@ -40,10 +40,10 @@ class MaxPooling:
         # dout.size -> out最大值数量     pool_size -> 每一片池化区域的元素数量
         pool_size = self.pool_h * self.pool_w
         dmax = np.zeros((dout.size, pool_size))
-        dmax[np.arange(self.arg_max.size), self.arg_max.flattern()] = dout.flatten()  # 这句话太magic了，反复看
+        dmax[np.arange(self.arg_max.size), self.arg_max.flatten()] = dout.flatten()  # 这句话太magic了，反复看
 
         dmax = dmax.reshape(dout.shape + (pool_size,))  # 真就变魔法?
         dcol_x = dmax.reshape(dmax.shape[0] * dmax.shape[1] * dmax.shape[2], -1)
-        dx = col2im(dcol_x, dcol_x.x.shape, self.pool_h, self.pool_w, self.stride, self.pad)
+        dx = col2im(dcol_x, self.x.shape, self.pool_h, self.pool_w, self.stride, self.pad)
 
         return dx

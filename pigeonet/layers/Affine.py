@@ -1,7 +1,4 @@
-from functions import *
 import numpy as np
-
-from layers.AbstractLayer import AbstractLayer
 
 
 class Affine:
@@ -19,7 +16,11 @@ class Affine:
         self.dw = None
         self.db = None
 
-    def forward(self, x):
+    def forward(self, x: np.ndarray):
+        if x.ndim > 2:
+            # 高维度 x 展平
+            N = x.shape[0]
+            x = x.reshape(N, -1)
         self.x = x
         out = self.x @ self.w + self.b
         return out
@@ -29,3 +30,10 @@ class Affine:
         self.dw = self.x.T @ dout
         self.db = np.sum(dout, axis=0)
         return dx
+
+    def get_params(self):
+        params = {
+            "w": self.w,
+            "b": self.b
+        }
+        return params

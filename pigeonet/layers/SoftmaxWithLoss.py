@@ -1,4 +1,4 @@
-from functions import *
+from pigeonet.functions import *
 
 class SoftmaxWithLoss:
     def __init__(self):

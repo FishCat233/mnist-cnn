@@ -85,3 +85,10 @@ class BatchNormalization:
         self.dbeta = dbeta
 
         return dx
+
+    def get_params(self):
+        params = {
+            "gamma": self.gamma,
+            "beta": self.beta
+        }
+        return params

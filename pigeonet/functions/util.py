@@ -1,8 +1,7 @@
 import numpy as np
 
 
-def im2col(input_data, filter_h, filter_w, stride=1, pad=0) -> np.ndarray:
-    #TODO: 研究这两货
+def im2col(input_data, filter_h, filter_w, stride=1, pad=0):
     """
 
     Parameters
