@@ -1,9 +1,10 @@
 import numpy as np
 
 from pigeonet.functions.util import im2col, col2im
+from pigeonet.layers import AbstractLayer
 
 
-class MaxPooling:
+class MaxPooling(AbstractLayer):
     """
     Max池化层
     """

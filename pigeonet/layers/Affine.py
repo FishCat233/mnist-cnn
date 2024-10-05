@@ -1,7 +1,9 @@
 import numpy as np
 
+from pigeonet.layers.AbstractLayer import AbstractLayer, HasParams
 
-class Affine:
+
+class Affine(AbstractLayer, HasParams):
     """
     全连接层
     """
@@ -37,3 +39,11 @@ class Affine:
             "b": self.b
         }
         return params
+
+    def read_params(self, params):
+        self.w = params["w"]
+        self.b = params["b"]
+
+    def update_params(self, learning_rate):
+        self.w -= learning_rate * self.dw
+        self.b -= learning_rate * self.db

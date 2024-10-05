@@ -11,3 +11,21 @@ class AbstractLayer(ABC):
     @abstractmethod
     def backward(self, dout):
         pass
+
+class HasParams(ABC):
+    @abstractmethod
+    def get_params(self) -> dict:
+        pass
+
+    @abstractmethod
+    def read_params(self, params: dict):
+        pass
+
+    @abstractmethod
+    def update_params(self, learning_rate):
+        pass
+
+class TrainFlagMode(ABC):
+    @abstractmethod
+    def forward(self, x, train_flg=True):
+        pass

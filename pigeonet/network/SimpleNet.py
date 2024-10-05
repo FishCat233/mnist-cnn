@@ -1,7 +1,7 @@
 import collections
 
 
-class SimpleNet:
+class NeturalNetwork:
     def __init__(self):
         """
         初始化网络

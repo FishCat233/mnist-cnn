@@ -1,4 +1,7 @@
-class ReLU:
+from pigeonet.layers import AbstractLayer
+
+
+class ReLU(AbstractLayer):
     def __init__(self):
         self.mask = None
 

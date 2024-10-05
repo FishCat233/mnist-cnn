@@ -1,6 +1,10 @@
 import numpy as np
 
-class BatchNormalization:
+from pigeonet.layers import AbstractLayer, HasParams
+from pigeonet.layers.AbstractLayer import TrainFlagMode
+
+
+class BatchNormalization(AbstractLayer, HasParams, TrainFlagMode):
     """
     http://arxiv.org/abs/1502.03167
     总有一天，我能搓出自己的 Batch Normalization
@@ -89,6 +93,18 @@ class BatchNormalization:
     def get_params(self):
         params = {
             "gamma": self.gamma,
-            "beta": self.beta
+            "beta": self.beta,
+            "running_mean": self.running_mean,
+            "running_var": self.running_var
         }
         return params
+
+    def read_params(self, params: dict):
+        self.gamma = params["gamma"]
+        self.beta = params["beta"]
+        self.running_mean = params["running_mean"]
+        self.running_var = params["running_var"]
+
+    def update_params(self, learning_rate):
+        self.gamma -= learning_rate * self.dgamma
+        self.beta -= learning_rate * self.dbeta

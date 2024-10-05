@@ -1,9 +1,10 @@
 import numpy as np
 
 from pigeonet.functions.util import im2col, col2im
+from pigeonet.layers import AbstractLayer, HasParams
 
 
-class Convolution:
+class Convolution(AbstractLayer, HasParams):
     """
     卷积层
     """
@@ -58,3 +59,11 @@ class Convolution:
             "b": self.b
         }
         return params
+
+    def read_params(self, params: dict):
+        self.w = params["w"]
+        self.b = params["b"]
+
+    def update_params(self, learning_rate):
+        self.w -= learning_rate * self.dw
+        self.b -= learning_rate * self.db
