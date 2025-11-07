@@ -55,6 +55,8 @@ class BatchNormalization(AbstractLayer, HasParams, TrainFlagMode):
             self.xc = xc
             self.xn = xn
             self.std = std
+
+            # 移动平均值、移动方差估算训练总样本均值、方差
             self.running_mean = self.momentum * self.running_mean + (1 - self.momentum) * mu
             self.running_var = self.momentum * self.running_var + (1 - self.momentum) * var
         else:

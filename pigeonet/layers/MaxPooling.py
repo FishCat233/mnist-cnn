@@ -34,12 +34,13 @@ class MaxPooling(AbstractLayer):
         return out
 
     def backward(self, dout: np.ndarray):
-        # TODO: 池化层反向传播，升降维魔法大赏
         dout = dout.transpose(0, 2, 3, 1)
 
         # 将dout的值反向传播：除了最大值以外对应位置反向传播的值都是0
         # dout.size -> out最大值数量     pool_size -> 每一片池化区域的元素数量
         pool_size = self.pool_h * self.pool_w
+
+        # 用了numpy的 advanced index
         dmax = np.zeros((dout.size, pool_size))
         dmax[np.arange(self.arg_max.size), self.arg_max.flatten()] = dout.flatten()  # 这句话太magic了，反复看
 
